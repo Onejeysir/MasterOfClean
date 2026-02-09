@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Master Of Clean - Services professionnels de nettoyage à Douala, Cameroun. Nettoyage de maisons, bureaux, tapis, moquettes et plus.">
+  <title>Master Of Clean - Services de Nettoyage à Douala</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      /* Palette de couleurs lime verte pour une nouvelle entreprise */
+      --primary: #32CD32;       /* Lime green principal */
+      --secondary: #228B22;     /* Vert forêt */
+      --accent: #90EE90;        /* Vert clair */
+      --dark: #006400;          /* Vert foncé */
+      --light: #F8FFF8;         /* Blanc très légèrement vert */
+      --gray-100: #E8F5E9;      /* Vert très clair */
+      --gray-200: #C8E6C9;
+      --gray-300: #A5D6A7;
+      --gray-700: #2E7D32;
+      --success: #2E7D32;
+      --warning: #FFD54F;
+      --danger: #FF5252;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+      --transition: all 0.3s ease;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 50px;
+      --gradient-primary: linear-gradient(135deg, var(--primary), #28a728);
+      --gradient-secondary: linear-gradient(135deg, var(--secondary), #1e7d1e);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--light);
+      color: var(--gray-700);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--dark);
+    }
+
+    /* === ANIMATIONS === */
+    @keyframes fadeInUp {
+      from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0); 
+      }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .animate {
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+    .delay-6 { animation-delay: 0.6s; }
+    
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* === UTILS === */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    
+    .section {
+      padding: 6rem 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    
+    .section-title h2 {
+      font-size: 2.5rem;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 15px;
+    }
+    
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 4px;
+      background: var(--gradient-primary);
+      border-radius: 2px;
+    }
+    
+    .section-title p {
+      color: var(--gray-700);
+      margin-top: 15px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      text-decoration: none;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: var(--gradient-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    }
+    
+    .btn-whatsapp:hover {
+      background: #128C7E;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+    }
+
+    /* === HEADER === */
+    header {
+      background: white;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    
+    header.scrolled {
+      box-shadow: var(--shadow-md);
+      padding: 8px 0;
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    .logo i {
+      font-size: 2rem;
+      color: var(--secondary);
+    }
+    
+    .logo span {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    
+    .nav-links a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      position: relative;
+      padding: 5px 0;
+      transition: var(--transition);
+    }
+    
+    .nav-links a:hover, 
+    .nav-links a.active {
+      color: var(--primary);
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+    
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--primary);
+      background: none;
+      border: none;
+      padding: 5px;
+    }
+
+    /* === HERO === */
+    .hero {
+      background: linear-gradient(135deg, rgba(50, 205, 50, 0.9), rgba(34, 139, 34, 0.85)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 10rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+      z-index: 1;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 25px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .hero p {
+      font-size: 1.4rem;
+      opacity: 0.95;
+      margin-bottom: 2.5rem;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 15px;
+    }
+    
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 5px;
+    }
+    
+    .stat-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* === SERVICES === */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    
+    .service-card {
+      background: white;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      position: relative;
+      border: 2px solid transparent;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+    
+    .service-img {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--gray-100), var(--accent));
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .service-img i {
+      font-size: 5rem;
+      color: var(--secondary);
+      opacity: 0.8;
+    }
+    
+    .service-body {
+      padding: 25px;
+    }
+    
+    .service-title {
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+    
+    .service-desc {
+      color: var(--gray-700);
+      margin-bottom: 20px;
+      min-height: 60px;
+    }
+    
+    .service-features {
+      list-style: none;
+    }
+    
+    .service-features li {
+      padding: 8px 0;
+      display: flex;
+      align-items: flex-start;
+    }
+    
+    .service-features li i {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-right: 10px;
+      min-width: 20px;
+    }
+    
+    .service-features li span {
+      color: var(--gray-700);
+      font-size: 1rem;
+    }
+
+    /* === WHY CHOOSE US === */
+    .why-choose-us {
+      background: linear-gradient(135deg, var(--light), white);
+    }
+    
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    
+    .why-item {
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: var(--radius-md);
+      background: white;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .why-item:hover {
+      background: var(--gray-100);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .why-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--gradient-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: white;
+      font-size: 1.8rem;
+      transition: var(--transition);
+    }
+    
+    .why-item:hover .why-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+    
+    .why-title {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+    
+    .why-desc {
+      color: var(--gray-700);
+    }
+
+    /* === SERVICES USAGE === */
+    .clients-section {
+      background: linear-gradient(135deg, white, var(--gray-100));
+    }
+    
+    .usage-title {
+      text-align: center;
+      font-size: 1.8rem;
+      margin: 3rem 0 2rem;
+      color: var(--dark);
+      font-weight: 700;
+    }
+    
+    .usage-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 20px;
+    }
+    
+    .usage-item {
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 25px;
+      width: 180px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      transition: var(--transition);
+    }
+    
+    .usage-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      background: var(--gray-100);
+    }
+    
+    .usage-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+    
+    .usage-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--dark);
+    }
+
+    /* === FAQ === */
+    .faq-section {
+      background: white;
+    }
+    
+    .faq-container {
+      max-width: 900px;
+      margin: 3rem auto 0;
+    }
+    
+    .faq-item {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      margin-bottom: 15px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    
+    .faq-item:hover {
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .faq-question {
+      padding: 20px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--dark);
+      background: var(--gray-100);
+      transition: var(--transition);
+    }
+    
+    .faq-question:hover {
+      background: var(--accent);
+      color: var(--dark);
+    }
+    
+    .faq-icon {
+      transition: var(--transition);
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+    
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+    
+    .faq-answer {
+      padding: 0 25px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      color: var(--gray-700);
+      line-height: 1.7;
+      background: white;
+    }
+    
+    .faq-answer.show {
+      max-height: 500px;
+      padding: 20px 25px;
+    }
+
+    /* === CONTACT === */
+    .contact-section {
+      background: linear-gradient(135deg, var(--dark), #004d00), url('https://images.unsplash.com/photo-1598808872621-0d77d2441b36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 7rem 0;
+      position: relative;
+    }
+    
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 50, 0, 0.85);
+    }
+    
+    .contact-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .contact-section h2 {
+      color: white;
+      margin-bottom: 20px;
+    }
+    
+    .contact-section p {
+      opacity: 0.9;
+      margin-bottom: 30px;
+      font-size: 1.2rem;
+    }
+    
+    .contact-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 15px 40px;
+      border-radius: var(--radius-full);
+      display: inline-block;
+      margin: 25px 0;
+      letter-spacing: 2px;
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .delivery-info {
+      background: rgba(255, 255, 255, 0.1);
+      display: inline-block;
+      padding: 8px 25px;
+      border-radius: 50px;
+      margin-top: 15px;
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+
+    /* === FOOTER === */
+    footer {
+      background: var(--dark);
+      color: #cbd5e1;
+      padding: 4rem 0 2rem;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    
+    .footer-col h3 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #a5d6a7;
+      text-decoration: none;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .footer-links a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+    
+    .footer-links i {
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+    
+    .footer-contact li {
+      margin-bottom: 12px;
+      display: flex;
+      gap: 15px;
+    }
+    
+    .footer-contact i {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-top: 3px;
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(51, 65, 85, 0.5);
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      transition: var(--transition);
+    }
+    
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    /* === MOBILE MENU === */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 85%;
+      max-width: 350px;
+      height: 100vh;
+      background: white;
+      box-shadow: 5px 0 25px rgba(0,0,0,0.15);
+      z-index: 2500;
+      transition: left 0.35s ease;
+      padding: 25px;
+      padding-top: 80px;
+    }
+    
+    .mobile-menu.open {
+      left: 0;
+    }
+    
+    .mobile-menu a {
+      display: block;
+      padding: 15px 20px;
+      color: var(--dark);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gray-200);
+      font-weight: 500;
+      font-size: 1.15rem;
+      transition: var(--transition);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+    
+    .mobile-menu a:hover, 
+    .mobile-menu a.active {
+      background: var(--gray-100);
+      color: var(--primary);
+      transform: translateX(5px);
+    }
+    
+    .close-menu {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      background: var(--danger);
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+      .section {
+        padding: 5rem 0;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hamburger { 
+        display: block; 
+      }
+      
+      .nav-links { 
+        display: none; 
+      }
+      
+      .hero {
+        padding: 8rem 0;
+      }
+      
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .hero p {
+        font-size: 1.2rem;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .hero-buttons .btn {
+        width: 100%;
+        max-width: 350px;
+      }
+      
+      .hero-stats {
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      
+      .stat-number {
+        font-size: 2rem;
+      }
+      
+      .stat-label {
+        font-size: 0.95rem;
+      }
+      
+      .section-title h2 {
+        font-size: 2.2rem;
+      }
+      
+      .services-grid,
+      .why-grid,
+      .usage-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-number {
+        font-size: 2.2rem;
+        padding: 12px 30px;
+      }
+      
+      .whatsapp-btn {
+        width: 100%;
+        max-width: 350px;
+        padding: 15px;
+        font-size: 1.15rem;
+      }
+      
+      .whatsapp-btn i {
+        font-size: 1.6rem;
+      }
+      
+      footer {
+        padding: 3rem 0 1.5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      
+      .hero {
+        padding: 7rem 0;
+      }
+      
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      
+      .section {
+        padding: 4rem 0;
+      }
+      
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      
+      .btn {
+        padding: 12px 25px;
+        font-size: 0.95rem;
+      }
+      
+      .service-title {
+        font-size: 1.4rem;
+      }
+      
+      .contact-number {
+        font-size: 2rem;
+        padding: 10px 25px;
+      }
+      
+      .delivery-info {
+        font-size: 1rem;
+        padding: 6px 20px;
+      }
+      
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .copyright {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- === HEADER === -->
+  <header>
+    <div class="container header-content">
+      <a href="#home" class="logo">
+        <i class="fas fa-leaf"></i>
+        <span>Master Of Clean</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#home" class="active">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="#why-us">Pourquoi Nous Choisir</a>
+        <a href="#clients">Nos Services</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="hamburger" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- === MOBILE MENU === -->
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="close-menu" id="close-menu">
+      <i class="fas fa-times"></i>
+    </button>
+    <a href="#home">Accueil</a>
+    <a href="#services">Services</a>
+    <a href="#why-us">Pourquoi Nous Choisir</a>
+    <a href="#clients">Nos Services</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- === HERO === -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <h1 class="animate">Services de Nettoyage Professionnels à Douala</h1>
+      <p class="animate delay-1">Votre partenaire de confiance pour un nettoyage impeccable de votre maison, bureau, tapis et plus encore. Des résultats impeccables avec des produits écologiques.</p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn btn-primary animate delay-2">
+          <i class="fas fa-list"></i> Découvrir nos services
+        </a>
+        <a href="#contact" class="btn btn-whatsapp animate delay-3">
+          <i class="fab fa-whatsapp"></i> Nous contacter
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item animate delay-4">
+          <div class="stat-number">Ville</div>
+          <div class="stat-label"> Douala</div>
+        </div>
+        <div class="stat-item animate delay-5">
+          <div class="stat-number">Clients</div>
+          <div class="stat-label"> + 50 Satisfaits  </div>
+        </div>
+        <div class="stat-item animate delay-6">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === SERVICES === -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-title animate">
+        <h2>Nos Services de Nettoyage</h2>
+        <p>Découvrez nos services professionnels de nettoyage adaptés à tous vos besoins. Nous utilisons des produits écologiques et des méthodes modernes pour des résultats impeccables.</p>
+      </div>
+      
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card animate delay-1">
+          <div class="service-img">
+            <i class="fas fa-home"></i>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Nettoyage de Maison</h3>
+            <p class="service-desc">Service complet de nettoyage pour votre maison. Nous prenons en charge toutes les pièces pour un résultat impeccable et durable.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check-circle"></i> <span>Nettoyage des sols et carrelages</span></li>
+              <li><i class="fas fa-check-circle"></i> <span>Nettoyage des salles de bain et cuisines</span></li>
+              <li><i class="fas fa-check-circle"></i> <span>Dépoussiérage complet</span></li>
+              <li><i class="fas fa-check-circle"></i> <span>Nettoyage des vitres et miroirs</span></li>
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Service 2 -->
+        <div class="service-card animate delay-2">
+          <div class="service-img">
+            <i class="fas fa-building"></i>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Nettoyage de Bureau</h3>
+            <p class="service-desc">Créez un environnement de travail propre et sain avec notre service de nettoyage professionnel pour bureaux et espaces commerciaux.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check-circle"></i> <span>Nettoyage des bureaux et espaces communs</span></li>
+              <li><i class="fas fa-check-circle"></i> <span>Nettoyage des salles de réunion</span></li>
+              <li><i class="fas fa-check-circle"></i> <span>Dépoussiérage des équipements</span></li>
+              <li><i class="fas fa-check-circle"></i> <span>Nettoyage des sanitaires</span></li>
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Service 3 -->
+        <div class="service-card animate delay-3">
+          <div class="service-img">
+            <i class="fas fa-window-maximize"></i>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Nettoyage de Vitres</h3>
+            <p class="service-desc">Profitez d'une vue claire et d'une lumière naturelle maximale avec notre service de nettoyage professionnel de vitres intérieures et extérieures.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check-circle"></i> <span>Nettoyage intérieur et extérieur</span></li>
+              <li><i class="fas fa-check-circle"></i> <span>Enlèvement des taches </span></li>
+              <li><i class="fas fa-check-circle"></i> <span>Nettoyage des cadres et appuis</span></li>
+              <!-- <li><i class="fas fa-check-circle"></i> <span>Résultat sans traces</span></li> -->
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Service 4 -->
+        <div class="service-card animate delay-4">
+          <div class="service-img">
+            <i class="fas fa-rug"></i>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Nettoyage de Tapis</h3>
+            <p class="service-desc">Rénovez vos tapis avec notre service de nettoyage professionnel. Nous éliminons la saleté, les taches et les odeurs pour redonner vie à vos tapis.</p>
+            <ul class="service-features">
+                <li><i class="fas fa-check-circle"></i> <span>Nettoyage approfondi de vos espaces</span></li>
+                <li><i class="fas fa-check-circle"></i> <span>Élimination des taches visibles</span></li>
+                <!-- <li><i class="fas fa-check-circle"></i> <span>Séchage rapide après nettoyage</span></li> -->
+                <li><i class="fas fa-check-circle"></i> <span>Protection douce des surfaces</span></li>
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Service 5 -->
+        <div class="service-card animate delay-5">
+          <div class="service-img">
+            <i class="fas fa-couch"></i>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Nettoyage de Moquettes</h3>
+            <p class="service-desc">Donnez une nouvelle vie à vos moquettes avec notre service de nettoyage professionnel. Nous utilisons des techniques spéciales pour préserver leur texture et leur couleur.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check-circle"></i> <span>Nettoyage en profondeur</span></li>
+              <li><i class="fas fa-check-circle"></i> <span>Élimination des odeurs</span></li>
+              <!-- <li><i class="fas fa-check-circle"></i> <span>Séchage rapide</span></li> -->
+              <!-- <li><i class="fas fa-check-circle"></i> <span>Protection contre les taches futures</span></li> -->
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Service 6 -->
+        <div class="service-card animate delay-6">
+          <div class="service-img">
+            <i class="fas fa-bath"></i>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Nettoyage des Toilettes</h3>
+            <p class="service-desc">Service spécialisé pour un nettoyage complet et hygiénique de vos sanitaires. Nous utilisons des produits désinfectants puissants mais respectueux de l'environnement.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check-circle"></i> <span>Désinfection complète</span></li>
+              <!-- <li><i class="fas fa-check-circle"></i> <span>Élimination du calcaire</span></li> -->
+              <li><i class="fas fa-check-circle"></i> <span>Nettoyage des accessoires</span></li>
+              <li><i class="fas fa-check-circle"></i> <span>Désodorisation</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === WHY CHOOSE US === -->
+  <section id="why-us" class="section why-choose-us">
+    <div class="container">
+      <div class="section-title animate">
+        <h2>Pourquoi Choisir Master Of Clean ?</h2>
+        <p>Nous nous engageons à offrir des services de nettoyage de qualité avec un service client attentionné. Découvrez ce qui nous distingue.</p>
+      </div>
+      
+      <div class="why-grid">
+        <div class="why-item animate delay-1">
+          <div class="why-icon">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <h3 class="why-title">Produits Écologiques</h3>
+          <p class="why-desc">Nous utilisons exclusivement des produits de nettoyage écologiques, sans danger pour votre famille, vos animaux et l'environnement.</p>
+        </div>
+        
+        <div class="why-item animate delay-2">
+          <div class="why-icon">
+            <i class="fas fa-hand-holding-heart"></i>
+          </div>
+          <h3 class="why-title">Service Attentionné</h3>
+          <p class="why-desc">Notre équipe est formée pour respecter votre espace et vos biens. Nous travaillons avec soin et professionnalisme.</p>
+        </div>
+        
+        <div class="why-item animate delay-3">
+          <div class="why-icon">
+            <i class="fas fa-certificate"></i>
+          </div>
+          <h3 class="why-title">Qualité Garantie</h3>
+          <p class="why-desc">Nous nous engageons à vous fournir un service de qualité. Si vous n'êtes pas satisfait, nous reprenons le travail jusqu'à votre entière satisfaction.</p>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- === CLIENTS === -->
+  <section id="clients" class="section clients-section">
+    <div class="container">
+      <div class="section-title animate">
+        <h2>Nos Domaines d'Expertise</h2>
+        <p>Nous proposons des services de nettoyage adaptés à différents besoins et environnements. Découvrez nos domaines de spécialisation.</p>
+      </div>
+      
+      <h3 class="usage-title animate">Nous nettoyons :</h3>
+      
+      <div class="usage-container">
+        <div class="usage-item animate delay-1">
+          <div class="usage-icon">
+            <i class="fas fa-home"></i>
+          </div>
+          <div class="usage-name">Maisons</div>
+        </div>
+        <div class="usage-item animate delay-2">
+          <div class="usage-icon">
+            <i class="fas fa-building"></i>
+          </div>
+          <div class="usage-name">Bureaux</div>
+        </div>
+        <div class="usage-item animate delay-3">
+          <div class="usage-icon">
+            <i class="fas fa-store"></i>
+          </div>
+          <div class="usage-name">Commerces</div>
+        </div>
+       
+        <div class="usage-item animate delay-5">
+          <div class="usage-icon">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <div class="usage-name">Restaurants</div>
+        </div>
+       
+      </div>
+    </div>
+  </section>
+
+  <!-- === FAQ === -->
+  <section id="faq" class="section faq-section">
+    <div class="container">
+      <div class="section-title animate">
+        <h2>Questions Fréquentes</h2>
+        <p>Vous avez des questions sur nos services ? Consultez les réponses aux questions les plus fréquemment posées.</p>
+      </div>
+      
+      <div class="faq-container">
+        <div class="faq-item animate delay-1">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <span>Quels types de nettoyage proposez-vous ?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Nous proposons une large gamme de services de nettoyage : nettoyage de maisons, bureaux, vitres, tapis, moquettes, sanitaires et bien plus encore. Contactez-nous pour discuter de vos besoins spécifiques.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item animate delay-2">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <span>Utilisez-vous des produits écologiques ?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Oui, nous utilisons exclusivement des produits de nettoyage écologiques et biodégradables. Ils sont efficaces tout en étant sans danger pour votre famille, vos animaux domestiques et l'environnement.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item animate delay-3">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <span>Êtes-vous disponibles le week-end ?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Oui, nous sommes disponibles 7 jours sur 7 pour répondre à vos besoins de nettoyage. Nous adaptons nos horaires à votre convenance, y compris les week-ends et jours fériés.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item animate delay-4">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <span>Combien de temps dure une session de nettoyage ?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>La durée dépend de la taille de l'espace et du type de nettoyage demandé. Nous vous fournirons une estimation précise lors de notre premier contact.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item animate delay-5">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <span>Dois-je être présent pendant le nettoyage ?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Non, vous n'avez pas besoin d'être présent. Beaucoup de nos clients nous confient leurs clés. Nous travaillons dans le plus grand respect de votre domicile et de vos biens. Nous sommes entièrement assurés pour votre tranquillité d'esprit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === CONTACT === -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-content">
+      <h2 class="animate">Contactez-nous Aujourd'hui</h2>
+      <p class="animate delay-1">Prêt à profiter d'un environnement propre et sain ? Contactez-nous dès maintenant pour discuter de vos besoins de nettoyage et obtenir un devis personnalisé.</p>
+      
+      
+      <div class="delivery-info animate delay-3">
+        <i class="fas fa-map-marker-alt"></i> Service disponible dans toute la ville de Douala
+      </div>
+      
+      <a href="https://wa.me/237692434858?text=Bonjour%20Master%20of%20Clean,%20je%20souhaite%20demander%20vos%20services%20de%20nettoyage.%20Pourriez-vous%20me%20fournir%20plus%20d'informations%20à%20ce%20sujet?" class="btn btn-whatsapp animate delay-4">
+    <i class="fab fa-whatsapp"></i> Nous contacter sur WhatsApp
+      </a>
+
+     
+      
+      <p class="animate delay-5" style="margin-top: 25px; opacity: 0.85; font-size: 1.1rem;">
+        <i class="fas fa-clock"></i> Disponible 7j/7 de 8h à 19h
+      </p>
+    </div>
+  </section>
+
+  <!-- === FOOTER === -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Master Of Clean</h3>
+          <p style="margin-top: 15px; line-height: 1.7; color: #a5d6a7;">
+            Votre partenaire de confiance pour des services de nettoyage professionnels à Douala. Nous nous engageons à offrir un service de qualité avec des produits écologiques.
+          </p>
+          <div class="social-links">
+            <a href="https://wa.me/237692434858?text=Bonjour%20Master%20of%20Clean,%20je%20souhaite%20demander%20vos%20services%20de%20nettoyage.%20Ayant%20entendu%20que%2050%20clients%20sont%20satisfaits,%20je%20suis%20intéressé%20à%20obtenir%20plus%20d'informations." target="_blank"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Liens Utiles</h3>
+          <ul class="footer-links">
+            <li><a href="#home"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+            <li><a href="#services"><i class="fas fa-chevron-right"></i> Nos Services</a></li>
+            <li><a href="#why-us"><i class="fas fa-chevron-right"></i> Pourquoi Nous Choisir</a></li>
+            <li><a href="#faq"><i class="fas fa-chevron-right"></i> Questions Fréquentes</a></li>
+            <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Nos Services</h3>
+          <ul class="footer-links">
+            <li><a href="#services"><i class="fas fa-chevron-right"></i> Nettoyage de Maison</a></li>
+            <li><a href="#services"><i class="fas fa-chevron-right"></i> Nettoyage de Bureau</a></li>
+            <li><a href="#services"><i class="fas fa-chevron-right"></i> Nettoyage de Vitres</a></li>
+            <li><a href="#services"><i class="fas fa-chevron-right"></i> Nettoyage de Tapis</a></li>
+            <li><a href="#services"><i class="fas fa-chevron-right"></i> Nettoyage de Moquettes</a></li>
+            <li><a href="#services"><i class="fas fa-chevron-right"></i> Nettoyage des Toilettes</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul class="footer-contact">
+            <li>
+              <i class="fas fa-phone"></i>
+              <span>+237 692 434 858</span>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <span>masterofclean38@gmail.com</span>
+            </li>
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Douala, Cameroun</span>
+            </li>
+            <li>
+              <i class="fas fa-clock"></i>
+              <span>7j/7 : 8h - 19h</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        &copy; 2026 Master Of Clean — Tous droits réservés. Services de nettoyage professionnels à Douala.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // === FAQ TOGGLE ===
+    function toggleFAQ(element) {
+      const item = element.parentElement;
+      const answer = item.querySelector('.faq-answer');
+      const icon = element.querySelector('.faq-icon');
+      
+      // Fermer tous les autres éléments FAQ
+      document.querySelectorAll('.faq-item').forEach(otherItem => {
+        if (otherItem !== item) {
+          otherItem.classList.remove('active');
+          otherItem.querySelector('.faq-answer').classList.remove('show');
+          otherItem.querySelector('.faq-icon').classList.remove('fa-chevron-up');
+          otherItem.querySelector('.faq-icon').classList.add('fa-chevron-down');
+        }
+      });
+      
+      // Basculer l'élément actuel
+      item.classList.toggle('active');
+      answer.classList.toggle('show');
+      
+      if (item.classList.contains('active')) {
+        icon.classList.remove('fa-chevron-down');
+        icon.classList.add('fa-chevron-up');
+      } else {
+        icon.classList.remove('fa-chevron-up');
+        icon.classList.add('fa-chevron-down');
+      }
+    }
+    
+    // === MENU MOBILE ===
+    document.getElementById('menu-toggle').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('open');
+    });
+    
+    document.getElementById('close-menu').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.remove('open');
+    });
+    
+    // Fermer le menu en cliquant sur un lien
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.remove('open');
+      });
+    });
+    
+    // === SCROLL NAVIGATION ===
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+    
+    // === ANIMATIONS AU DÉFILEMENT ===
+    document.addEventListener('DOMContentLoaded', () => {
+      // Animation au défilement
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+      
+      // Observer tous les éléments avec la classe 'animate'
+      document.querySelectorAll('.animate').forEach(element => {
+        observer.observe(element);
+      });
+      
+      // Gestion des liens de navigation
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // Fermer le menu mobile si ouvert
+          document.getElementById('mobile-menu').classList.remove('open');
+          
+          // Faire défiler vers la section
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+            
+            // Mettre à jour la classe active dans la navigation
+            document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(link => {
+              link.classList.remove('active');
+            });
+            this.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
